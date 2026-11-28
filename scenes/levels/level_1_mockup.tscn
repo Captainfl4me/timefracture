@@ -1,0 +1,219 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/player_ancient.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/player_nature.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/player_future.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/player_void.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/ground_grass.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/ground_cobble.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/wall_stone.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/props/door_wood.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/chest.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/props/tree.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/house.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/pillar.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/props/shard_rift.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/clock_tower.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/objects/item_time_shard.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/objects/item_hourglass.png" id="16"]
+
+[node name="Level1Mockup" type="Node2D"]
+
+[node name="Ground" type="TextureRect" parent="."]
+position = Vector2(0, 0)
+size = Vector2(960, 540)
+texture = ExtResource("5")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Plaza" type="TextureRect" parent="."]
+position = Vector2(160, 104)
+size = Vector2(640, 336)
+texture = ExtResource("6")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Wall" type="TextureRect" parent="."]
+position = Vector2(0, 0)
+size = Vector2(960, 32)
+texture = ExtResource("7")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Wall2" type="TextureRect" parent="."]
+position = Vector2(0, 508)
+size = Vector2(464, 32)
+texture = ExtResource("7")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Wall3" type="TextureRect" parent="."]
+position = Vector2(496, 508)
+size = Vector2(464, 32)
+texture = ExtResource("7")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Wall4" type="TextureRect" parent="."]
+position = Vector2(0, 0)
+size = Vector2(32, 540)
+texture = ExtResource("7")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Wall5" type="TextureRect" parent="."]
+position = Vector2(928, 0)
+size = Vector2(32, 540)
+texture = ExtResource("7")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Tree" type="Sprite2D" parent="."]
+position = Vector2(296, 72)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree2" type="Sprite2D" parent="."]
+position = Vector2(632, 72)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree3" type="Sprite2D" parent="."]
+position = Vector2(80, 80)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree4" type="Sprite2D" parent="."]
+position = Vector2(848, 80)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Shard_rift" type="Sprite2D" parent="."]
+position = Vector2(192, 128)
+texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="Shard_rift2" type="Sprite2D" parent="."]
+position = Vector2(736, 128)
+texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="Pillar" type="Sprite2D" parent="."]
+position = Vector2(336, 176)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Pillar2" type="Sprite2D" parent="."]
+position = Vector2(592, 176)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Clock_tower" type="Sprite2D" parent="."]
+position = Vector2(432, 222)
+texture = ExtResource("14")
+centered = false
+texture_filter = 1
+
+[node name="House" type="Sprite2D" parent="."]
+position = Vector2(104, 224)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House2" type="Sprite2D" parent="."]
+position = Vector2(824, 224)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(848, 256)
+texture = ExtResource("9")
+centered = false
+texture_filter = 1
+
+[node name="Item_time_shard" type="Sprite2D" parent="."]
+position = Vector2(856, 296)
+texture = ExtResource("15")
+centered = false
+texture_filter = 1
+
+[node name="Pillar3" type="Sprite2D" parent="."]
+position = Vector2(336, 336)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Pillar4" type="Sprite2D" parent="."]
+position = Vector2(592, 336)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Shard_rift3" type="Sprite2D" parent="."]
+position = Vector2(192, 384)
+texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="Shard_rift4" type="Sprite2D" parent="."]
+position = Vector2(736, 384)
+texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="Tree5" type="Sprite2D" parent="."]
+position = Vector2(80, 440)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree6" type="Sprite2D" parent="."]
+position = Vector2(848, 440)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Player_ancient" type="Sprite2D" parent="."]
+position = Vector2(416, 456)
+texture = ExtResource("1")
+centered = false
+texture_filter = 1
+
+[node name="Player_nature" type="Sprite2D" parent="."]
+position = Vector2(448, 456)
+texture = ExtResource("2")
+centered = false
+texture_filter = 1
+
+[node name="Player_future" type="Sprite2D" parent="."]
+position = Vector2(480, 456)
+texture = ExtResource("3")
+centered = false
+texture_filter = 1
+
+[node name="Player_void" type="Sprite2D" parent="."]
+position = Vector2(512, 456)
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="Item_hourglass" type="Sprite2D" parent="."]
+position = Vector2(408, 480)
+texture = ExtResource("16")
+centered = false
+texture_filter = 1
+
+[node name="Door_wood" type="Sprite2D" parent="."]
+position = Vector2(464, 508)
+texture = ExtResource("8")
+centered = false
+texture_filter = 1
