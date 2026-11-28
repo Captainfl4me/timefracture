@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="GDExtension" path="res://timefracture.gdextension" id="1_timefracture"]
-[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/src/svg/logo.svg" id="2_logo"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3_theme"]
 [ext_resource type="Shader" path="res://assets/ui/background.gdshader" id="4_bgshader"]
 
