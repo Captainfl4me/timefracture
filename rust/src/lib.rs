@@ -1,6 +1,8 @@
 use godot::classes::INode2D;
 use godot::prelude::*;
 
+mod main_menu;
+
 struct TimeFractureExtension;
 
 #[gdextension]

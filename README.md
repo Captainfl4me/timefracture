@@ -5,7 +5,7 @@ A 2D top-down co-op game for 4+ players — see [documentation/specs.md](documen
 ## Tech stack
 
 - **Godot 4.7.2** — engine & editor (version pinned in `.godot-version`)
-- **Rust** — all game logic, via a [godot-rust](https://godot-rust.github.io/book/) GDExtension in `rust/` (crate `godot` 0.5.5, feature `api-4-7`)
+- **Rust** — all game logic, via a [godot-rust](https://godot-rust.github.io/book/) GDExtension in `rust/` (crate `godot` 0.5.x, feature `api-4-7`)
 
 ## Quick start
 

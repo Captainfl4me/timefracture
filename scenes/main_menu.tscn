@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="GDExtension" path="res://timefracture.gdextension" id="1_timefracture"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="2_logo"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="3_theme"]
+[ext_resource type="Shader" path="res://assets/ui/background.gdshader" id="4_bgshader"]
+
+[sub_resource type="ShaderMaterial" id="5_bgmat"]
+shader = ExtResource("4_bgshader")
+shader_parameter/top_color = Color(0.1, 0.1, 0.17, 1)
+shader_parameter/bottom_color = Color(0.03, 0.03, 0.06, 1)
+
+[node name="MainMenu" type="MainMenu"]
+theme = ExtResource("3_theme")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+material = SubResource("5_bgmat")
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_top = 24.0
+offset_bottom = 184.0
+grow_horizontal = 2
+custom_minimum_size = Vector2(0, 0)
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuButtons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -100.0
+offset_right = 110.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+unique_name_in_owner = true
+
+[node name="Play" type="Button" parent="MenuButtons"]
+layout_mode = 2
+text = "Play"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+unique_name_in_owner = true
+
+[node name="Settings" type="Button" parent="MenuButtons"]
+layout_mode = 2
+text = "Settings"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+unique_name_in_owner = true
+
+[node name="Quit" type="Button" parent="MenuButtons"]
+layout_mode = 2
+text = "Quit"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+unique_name_in_owner = true
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -140.0
+offset_right = 220.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+
+[node name="SettingsContent" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsLabel" type="Label" parent="SettingsPanel/SettingsContent"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="ComingSoon" type="Label" parent="SettingsPanel/SettingsContent"]
+layout_mode = 2
+text = "Options coming soon..."
+horizontal_alignment = 1
+
+[node name="CloseSettings" type="Button" parent="SettingsPanel/SettingsContent"]
+layout_mode = 2
+text = "Close"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 44)
+unique_name_in_owner = true

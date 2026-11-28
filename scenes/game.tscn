@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dad4h23ij8b5m"]
+
+[ext_resource type="GDExtension" path="res://timefracture.gdextension" id="1_timefracture"]
+
+[node name="Main" type="Node2D" unique_id=2039578070]
+
+[node name="Player" type="Player" parent="." unique_id=1806787904]
+visible = false

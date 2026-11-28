@@ -2,7 +2,7 @@
 
 ## 1 - Projet
 
-SPEC 1.1 : Le projet unity doit être structuré proprement et avoir des dossiers pour le code source, les scènes, les assets, materiaux, etc ... 
+SPEC 1.1 : Le projet doit être structuré proprement et avoir des dossiers pour le code source, les scènes, les assets, matériaux, etc ... (arborescence Godot à la racine du dépôt : `scenes/`, `assets/`, `rust/`, `documentation/`)
 
 ## 2 - Capacité technique
 

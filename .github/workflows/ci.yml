@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: cargo build
+        run: cargo build --manifest-path rust/Cargo.toml
+
+      - name: cargo test
+        run: cargo test --manifest-path rust/Cargo.toml
+
+      - name: Download Godot 4.7.2 (linux x86_64) and verify checksum
+        run: |
+          curl -fL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          curl -fL -o SHA512-SUMS.txt https://github.com/godotengine/godot/releases/download/4.7.2-stable/SHA512-SUMS.txt
+          grep "Godot_v4.7.2-stable_linux.x86_64.zip" SHA512-SUMS.txt | sha512sum -c -
+
+      - name: Install Godot
+        run: |
+          mkdir -p "$HOME/bin"
+          unzip -o godot.zip -d "$HOME/bin"
+          chmod +x "$HOME/bin/Godot_v4.7.2-stable_linux.x86_64"
+          ln -sf "$HOME/bin/Godot_v4.7.2-stable_linux.x86_64" "$HOME/bin/godot"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Install X11/GL libraries needed by the Godot binary
+        run: sudo apt-get update && sudo apt-get install -y libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libxxf86vm1 libgl1 libegl1 libfontconfig1
+
+      - name: Import project assets
+        run: godot --headless --path . --import
+
+      - name: Smoke test — game scene prints the Rust greeting
+        run: |
+          output="$(godot --headless --path . res://scenes/game.tscn --quit-after 30 2>&1)"
+          echo "$output"
+          echo "$output" | grep -q "Hello from Rust"
+
+      - name: Smoke test — main menu runs without errors
+        run: |
+          output="$(godot --headless --path . --quit-after 30 2>&1)"
+          echo "$output"
+          if echo "$output" | grep -q "ERROR"; then
+            echo "Main menu run produced ERROR output"
+            exit 1
+          fi
