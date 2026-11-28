@@ -364,20 +364,34 @@ def tree():
 
 
 def house():
-    cv = Canvas(32, 32)
-    cv.ellipse(16, 30, 12, 3, C("#000000", 50))           # shadow
-    cv.rect(4, 18, 27, 29, C("#d8c49a"))                   # front wall
-    cv.rect(4, 18, 27, 19, C("#b7a37c"))                   # wall top shade
-    cv.rect(8, 22, 13, 29, WOOD_D)                         # door
-    cv.set(12, 25, GOLD)                                   # handle
-    cv.rect(19, 21, 24, 25, C("#3a2a18"))                 # window
-    cv.rect(20, 22, 23, 24, C("#ffe9a8"))                 # lit glass
-    cv.poly([(2, 18), (29, 18), (24, 12), (24, 3), (8, 3), (8, 12)], C("#b5533c"))  # roof
-    cv.line(8, 3, 8, 18, C("#8a3c2c"))                     # roof edges
-    cv.line(24, 3, 24, 18, C("#8a3c2c"))
-    cv.line(2, 18, 29, 18, C("#6e2f1e"))                   # eave
-    cv.rect(11, 0, 15, 3, STONE)                           # chimney
-    cv.rect(11, 0, 15, 1, STONE_L)
+    cv = Canvas(48, 48)
+    cv.ellipse(24, 45, 19, 4, C("#000000", 50))            # shadow
+    cv.rect(5, 26, 42, 44, C("#dcc79e"))                   # plaster front wall
+    cv.rect(5, 26, 42, 27, C("#b7a37c"))                   # wall top shade
+    cv.rect(5, 39, 42, 44, STONE)                          # stone base course
+    cv.line(5, 39, 42, 39, C("#3d4450"))
+    for bx, by, dx, dy in ((5, 26, 0, 13), (42, 26, 0, 13), (16, 26, 0, 13), (31, 26, 0, 13),
+                           (5, 26, 11, 13), (42, 26, -11, 13)):
+        cv.line(bx, by, bx + dx, by + dy, C("#5e3c1c"))   # timber frame beams
+    cv.rect(19, 30, 27, 44, C("#140d06"))                 # door arch shadow
+    cv.rect(20, 31, 26, 44, WOOD_D)                         # door
+    cv.line(23, 31, 23, 44, C("#140d06"))
+    cv.set(25, 38, GOLD)                                   # handle
+    cv.rect(9, 31, 14, 36, C("#3a2a18"))                   # left window
+    cv.rect(10, 32, 13, 35, C("#ffe9a8"))
+    cv.rect(33, 31, 38, 36, C("#3a2a18"))                 # right window
+    cv.rect(34, 32, 37, 35, C("#ffe9a8"))
+    cv.poly([(0, 28), (47, 28), (41, 21), (41, 3), (6, 3), (6, 21)], C("#8a4a30"))  # roof
+    cv.line(6, 3, 6, 28, C("#5e2f1d"))                     # roof edges
+    cv.line(41, 3, 41, 28, C("#5e2f1d"))
+    cv.line(0, 28, 47, 28, C("#5e2f1d"))                   # eave
+    for ry in range(3):                                    # shingle rows
+        cv.line(6, 9 + ry * 7, 41, 9 + ry * 7, C("#6e3a24"))
+        for x in range(8 + ry * 2, 41, 6):
+            cv.set(x, 9 + ry * 7, C("#6e3a24"))
+    cv.rect(13, 0, 18, 6, STONE)                           # chimney
+    cv.rect(13, 0, 18, 1, STONE_L)
+    cv.rect(31, 5, 36, 11, STONE)                          # second chimney
     cv.outline(INK, 1)
     return cv
 
@@ -505,43 +519,51 @@ ASSETS = {
 }
 
 # (asset key, top-left x, top-left y) — painter order (sorted by y)
-SPRITES = [
-    ("clock_tower", 432, 174),   # base plinth lands at the plaza center (~480, 260)
-    ("shard_rift", 192, 128),
-    ("shard_rift", 736, 128),
-    ("shard_rift", 192, 384),
-    ("shard_rift", 736, 384),
-    ("tree", 80, 80),
-    ("tree", 848, 80),
-    ("tree", 80, 440),
-    ("tree", 848, 440),
-    ("tree", 296, 72),
-    ("tree", 632, 72),
-    ("house", 104, 224),
-    ("house", 824, 224),
-    ("pillar", 336, 176),
-    ("pillar", 592, 176),
-    ("pillar", 336, 336),
-    ("pillar", 592, 336),
-    ("chest", 848, 256),
-    ("item_time_shard", 856, 296),
-    ("item_hourglass", 408, 480),
-    ("door_wood", 464, 508),
-    ("player_ancient", 416, 456),
-    ("player_nature", 448, 456),
-    ("player_future", 480, 456),
-    ("player_void", 512, 456),
-]
 
-# TextureRect areas: (asset key, x, y, w, h)
+def _build_sprites():
+    s = []
+    # woods all around the village
+    for x in range(8, 952, 44):
+        s.append(("tree", x, 4))
+        s.append(("tree", x + 22, 38))
+        s.append(("tree", x, 468))
+        s.append(("tree", x + 22, 430))
+    for y in range(96, 420, 48):
+        s.append(("tree", 6, y))
+        s.append(("tree", 40, y + 24))
+        s.append(("tree", 896, y))
+        s.append(("tree", 920, y + 24))
+    # the fractured clock tower at the heart of the village
+    s.append(("clock_tower", 432, 174))
+    # houses flanking the two streets
+    for hx in (96, 240, 624, 768):
+        s.append(("house", hx, 184))
+        s.append(("house", hx, 312))
+    # pillars marking the plaza
+    for px, py in ((352, 200), (608, 200), (352, 344), (608, 344)):
+        s.append(("pillar", px, py))
+    # rift shards at the four corners of the woods
+    for sx, sy in ((192, 120), (736, 120), (192, 400), (736, 400)):
+        s.append(("shard_rift", sx, sy))
+    # props & items
+    s.append(("chest", 704, 404))
+    s.append(("item_time_shard", 712, 444))
+    s.append(("item_hourglass", 472, 112))
+    # player spawn points at the south end of the main street
+    for i, key in enumerate(("player_ancient", "player_nature", "player_future", "player_void")):
+        s.append((key, 416 + i * 32, 440))
+    return s
+
+
+SPRITES = _build_sprites()
+
+# TextureRect areas: (asset key, x, y, w, h, node name)
 AREAS = [
-    ("ground_grass", 0, 0, LEVEL_W, LEVEL_H),
-    ("ground_cobble", 160, 104, 640, 336),          # plaza around the clock tower
-    ("wall_stone", 0, 0, LEVEL_W, WALL),            # north wall
-    ("wall_stone", 0, LEVEL_H - WALL, 464, WALL),   # south wall, left of door
-    ("wall_stone", 496, LEVEL_H - WALL, 464, WALL), # south wall, right of door
-    ("wall_stone", 0, 0, WALL, LEVEL_H),            # west wall
-    ("wall_stone", LEVEL_W - WALL, 0, WALL, LEVEL_H),  # east wall
+    ("ground_grass", 0, 0, LEVEL_W, LEVEL_H, "Ground"),
+    ("ground_cobble", 96, 256, 768, 32, "StreetMain"),    # main street, east-west
+    ("ground_cobble", 464, 96, 32, 384, "StreetNorth"),   # street leading north
+    ("ground_cobble", 368, 184, 224, 192, "Plaza"),       # plaza around the clock tower
+    ("ground_cobble", 464, 288, 32, 192, "StreetSouth"), # street leading south
 ]
 
 
@@ -560,12 +582,7 @@ def emit_tscn(canvases):
     lines.append("")
     lines.append('[node name="Level1Mockup" type="Node2D"]')
     counts = {}
-    for key, x, y, w, h in AREAS:
-        base = "Ground" if key == "ground_grass" and w == LEVEL_W else (
-            "Plaza" if key == "ground_cobble" else "Wall"
-        )
-        counts[base] = counts.get(base, 0) + 1
-        name = base if counts[base] == 1 else f"{base}{counts[base]}"
+    for key, x, y, w, h, name in AREAS:
         lines.append("")
         lines.append(f'[node name="{name}" type="TextureRect" parent="."]')
         lines.append(f"position = Vector2({x}, {y})")
@@ -592,7 +609,7 @@ def emit_tscn(canvases):
 
 def emit_preview(canvases):
     cv = Canvas(LEVEL_W, LEVEL_H, GRASS)
-    for key, x, y, w, h in AREAS:
+    for key, x, y, w, h, _name in AREAS:
         cv.tile_over(canvases[key], x, y, x + w, y + h)
     for key, x, y in sorted(SPRITES, key=lambda s: s[2]):
         cv.paste(canvases[key], x, y)

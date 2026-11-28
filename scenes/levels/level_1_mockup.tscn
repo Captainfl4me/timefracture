@@ -26,81 +26,361 @@ texture = ExtResource("5")
 stretch_mode = 5
 texture_filter = 1
 
-[node name="Plaza" type="TextureRect" parent="."]
-position = Vector2(160, 104)
-size = Vector2(640, 336)
+[node name="StreetMain" type="TextureRect" parent="."]
+position = Vector2(96, 256)
+size = Vector2(768, 32)
 texture = ExtResource("6")
 stretch_mode = 5
 texture_filter = 1
 
-[node name="Wall" type="TextureRect" parent="."]
-position = Vector2(0, 0)
-size = Vector2(960, 32)
-texture = ExtResource("7")
+[node name="StreetNorth" type="TextureRect" parent="."]
+position = Vector2(464, 96)
+size = Vector2(32, 384)
+texture = ExtResource("6")
 stretch_mode = 5
 texture_filter = 1
 
-[node name="Wall2" type="TextureRect" parent="."]
-position = Vector2(0, 508)
-size = Vector2(464, 32)
-texture = ExtResource("7")
+[node name="Plaza" type="TextureRect" parent="."]
+position = Vector2(368, 184)
+size = Vector2(224, 192)
+texture = ExtResource("6")
 stretch_mode = 5
 texture_filter = 1
 
-[node name="Wall3" type="TextureRect" parent="."]
-position = Vector2(496, 508)
-size = Vector2(464, 32)
-texture = ExtResource("7")
-stretch_mode = 5
-texture_filter = 1
-
-[node name="Wall4" type="TextureRect" parent="."]
-position = Vector2(0, 0)
-size = Vector2(32, 540)
-texture = ExtResource("7")
-stretch_mode = 5
-texture_filter = 1
-
-[node name="Wall5" type="TextureRect" parent="."]
-position = Vector2(928, 0)
-size = Vector2(32, 540)
-texture = ExtResource("7")
+[node name="StreetSouth" type="TextureRect" parent="."]
+position = Vector2(464, 288)
+size = Vector2(32, 192)
+texture = ExtResource("6")
 stretch_mode = 5
 texture_filter = 1
 
 [node name="Tree" type="Sprite2D" parent="."]
-position = Vector2(296, 72)
+position = Vector2(8, 4)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Tree2" type="Sprite2D" parent="."]
-position = Vector2(632, 72)
+position = Vector2(52, 4)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Tree3" type="Sprite2D" parent="."]
-position = Vector2(80, 80)
+position = Vector2(96, 4)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Tree4" type="Sprite2D" parent="."]
-position = Vector2(848, 80)
+position = Vector2(140, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree5" type="Sprite2D" parent="."]
+position = Vector2(184, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree6" type="Sprite2D" parent="."]
+position = Vector2(228, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree7" type="Sprite2D" parent="."]
+position = Vector2(272, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree8" type="Sprite2D" parent="."]
+position = Vector2(316, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree9" type="Sprite2D" parent="."]
+position = Vector2(360, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree10" type="Sprite2D" parent="."]
+position = Vector2(404, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree11" type="Sprite2D" parent="."]
+position = Vector2(448, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree12" type="Sprite2D" parent="."]
+position = Vector2(492, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree13" type="Sprite2D" parent="."]
+position = Vector2(536, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree14" type="Sprite2D" parent="."]
+position = Vector2(580, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree15" type="Sprite2D" parent="."]
+position = Vector2(624, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree16" type="Sprite2D" parent="."]
+position = Vector2(668, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree17" type="Sprite2D" parent="."]
+position = Vector2(712, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree18" type="Sprite2D" parent="."]
+position = Vector2(756, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree19" type="Sprite2D" parent="."]
+position = Vector2(800, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree20" type="Sprite2D" parent="."]
+position = Vector2(844, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree21" type="Sprite2D" parent="."]
+position = Vector2(888, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree22" type="Sprite2D" parent="."]
+position = Vector2(932, 4)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree23" type="Sprite2D" parent="."]
+position = Vector2(30, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree24" type="Sprite2D" parent="."]
+position = Vector2(74, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree25" type="Sprite2D" parent="."]
+position = Vector2(118, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree26" type="Sprite2D" parent="."]
+position = Vector2(162, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree27" type="Sprite2D" parent="."]
+position = Vector2(206, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree28" type="Sprite2D" parent="."]
+position = Vector2(250, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree29" type="Sprite2D" parent="."]
+position = Vector2(294, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree30" type="Sprite2D" parent="."]
+position = Vector2(338, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree31" type="Sprite2D" parent="."]
+position = Vector2(382, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree32" type="Sprite2D" parent="."]
+position = Vector2(426, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree33" type="Sprite2D" parent="."]
+position = Vector2(470, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree34" type="Sprite2D" parent="."]
+position = Vector2(514, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree35" type="Sprite2D" parent="."]
+position = Vector2(558, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree36" type="Sprite2D" parent="."]
+position = Vector2(602, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree37" type="Sprite2D" parent="."]
+position = Vector2(646, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree38" type="Sprite2D" parent="."]
+position = Vector2(690, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree39" type="Sprite2D" parent="."]
+position = Vector2(734, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree40" type="Sprite2D" parent="."]
+position = Vector2(778, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree41" type="Sprite2D" parent="."]
+position = Vector2(822, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree42" type="Sprite2D" parent="."]
+position = Vector2(866, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree43" type="Sprite2D" parent="."]
+position = Vector2(910, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree44" type="Sprite2D" parent="."]
+position = Vector2(954, 38)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree45" type="Sprite2D" parent="."]
+position = Vector2(6, 96)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree46" type="Sprite2D" parent="."]
+position = Vector2(896, 96)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Item_hourglass" type="Sprite2D" parent="."]
+position = Vector2(472, 112)
+texture = ExtResource("16")
+centered = false
+texture_filter = 1
+
+[node name="Tree47" type="Sprite2D" parent="."]
+position = Vector2(40, 120)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree48" type="Sprite2D" parent="."]
+position = Vector2(920, 120)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Shard_rift" type="Sprite2D" parent="."]
-position = Vector2(192, 128)
+position = Vector2(192, 120)
 texture = ExtResource("13")
 centered = false
 texture_filter = 1
 
 [node name="Shard_rift2" type="Sprite2D" parent="."]
-position = Vector2(736, 128)
+position = Vector2(736, 120)
 texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="Tree49" type="Sprite2D" parent="."]
+position = Vector2(6, 144)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree50" type="Sprite2D" parent="."]
+position = Vector2(896, 144)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree51" type="Sprite2D" parent="."]
+position = Vector2(40, 168)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree52" type="Sprite2D" parent="."]
+position = Vector2(920, 168)
+texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
@@ -110,110 +390,506 @@ texture = ExtResource("14")
 centered = false
 texture_filter = 1
 
-[node name="Pillar" type="Sprite2D" parent="."]
-position = Vector2(336, 176)
-texture = ExtResource("12")
-centered = false
-texture_filter = 1
-
-[node name="Pillar2" type="Sprite2D" parent="."]
-position = Vector2(592, 176)
-texture = ExtResource("12")
-centered = false
-texture_filter = 1
-
 [node name="House" type="Sprite2D" parent="."]
-position = Vector2(104, 224)
+position = Vector2(96, 184)
 texture = ExtResource("11")
 centered = false
 texture_filter = 1
 
 [node name="House2" type="Sprite2D" parent="."]
-position = Vector2(824, 224)
+position = Vector2(240, 184)
 texture = ExtResource("11")
 centered = false
 texture_filter = 1
 
-[node name="Chest" type="Sprite2D" parent="."]
-position = Vector2(848, 256)
-texture = ExtResource("9")
+[node name="House3" type="Sprite2D" parent="."]
+position = Vector2(624, 184)
+texture = ExtResource("11")
 centered = false
 texture_filter = 1
 
-[node name="Item_time_shard" type="Sprite2D" parent="."]
-position = Vector2(856, 296)
-texture = ExtResource("15")
+[node name="House4" type="Sprite2D" parent="."]
+position = Vector2(768, 184)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="Tree53" type="Sprite2D" parent="."]
+position = Vector2(6, 192)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree54" type="Sprite2D" parent="."]
+position = Vector2(896, 192)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Pillar" type="Sprite2D" parent="."]
+position = Vector2(352, 200)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Pillar2" type="Sprite2D" parent="."]
+position = Vector2(608, 200)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="Tree55" type="Sprite2D" parent="."]
+position = Vector2(40, 216)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree56" type="Sprite2D" parent="."]
+position = Vector2(920, 216)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree57" type="Sprite2D" parent="."]
+position = Vector2(6, 240)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree58" type="Sprite2D" parent="."]
+position = Vector2(896, 240)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree59" type="Sprite2D" parent="."]
+position = Vector2(40, 264)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree60" type="Sprite2D" parent="."]
+position = Vector2(920, 264)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree61" type="Sprite2D" parent="."]
+position = Vector2(6, 288)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree62" type="Sprite2D" parent="."]
+position = Vector2(896, 288)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree63" type="Sprite2D" parent="."]
+position = Vector2(40, 312)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree64" type="Sprite2D" parent="."]
+position = Vector2(920, 312)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="House5" type="Sprite2D" parent="."]
+position = Vector2(96, 312)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House6" type="Sprite2D" parent="."]
+position = Vector2(240, 312)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House7" type="Sprite2D" parent="."]
+position = Vector2(624, 312)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House8" type="Sprite2D" parent="."]
+position = Vector2(768, 312)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="Tree65" type="Sprite2D" parent="."]
+position = Vector2(6, 336)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree66" type="Sprite2D" parent="."]
+position = Vector2(896, 336)
+texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Pillar3" type="Sprite2D" parent="."]
-position = Vector2(336, 336)
+position = Vector2(352, 344)
 texture = ExtResource("12")
 centered = false
 texture_filter = 1
 
 [node name="Pillar4" type="Sprite2D" parent="."]
-position = Vector2(592, 336)
+position = Vector2(608, 344)
 texture = ExtResource("12")
 centered = false
 texture_filter = 1
 
+[node name="Tree67" type="Sprite2D" parent="."]
+position = Vector2(40, 360)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree68" type="Sprite2D" parent="."]
+position = Vector2(920, 360)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree69" type="Sprite2D" parent="."]
+position = Vector2(6, 384)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree70" type="Sprite2D" parent="."]
+position = Vector2(896, 384)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
 [node name="Shard_rift3" type="Sprite2D" parent="."]
-position = Vector2(192, 384)
+position = Vector2(192, 400)
 texture = ExtResource("13")
 centered = false
 texture_filter = 1
 
 [node name="Shard_rift4" type="Sprite2D" parent="."]
-position = Vector2(736, 384)
+position = Vector2(736, 400)
 texture = ExtResource("13")
 centered = false
 texture_filter = 1
 
-[node name="Tree5" type="Sprite2D" parent="."]
-position = Vector2(80, 440)
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(704, 404)
+texture = ExtResource("9")
+centered = false
+texture_filter = 1
+
+[node name="Tree71" type="Sprite2D" parent="."]
+position = Vector2(40, 408)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
-[node name="Tree6" type="Sprite2D" parent="."]
-position = Vector2(848, 440)
+[node name="Tree72" type="Sprite2D" parent="."]
+position = Vector2(920, 408)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree73" type="Sprite2D" parent="."]
+position = Vector2(30, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree74" type="Sprite2D" parent="."]
+position = Vector2(74, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree75" type="Sprite2D" parent="."]
+position = Vector2(118, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree76" type="Sprite2D" parent="."]
+position = Vector2(162, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree77" type="Sprite2D" parent="."]
+position = Vector2(206, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree78" type="Sprite2D" parent="."]
+position = Vector2(250, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree79" type="Sprite2D" parent="."]
+position = Vector2(294, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree80" type="Sprite2D" parent="."]
+position = Vector2(338, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree81" type="Sprite2D" parent="."]
+position = Vector2(382, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree82" type="Sprite2D" parent="."]
+position = Vector2(426, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree83" type="Sprite2D" parent="."]
+position = Vector2(470, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree84" type="Sprite2D" parent="."]
+position = Vector2(514, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree85" type="Sprite2D" parent="."]
+position = Vector2(558, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree86" type="Sprite2D" parent="."]
+position = Vector2(602, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree87" type="Sprite2D" parent="."]
+position = Vector2(646, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree88" type="Sprite2D" parent="."]
+position = Vector2(690, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree89" type="Sprite2D" parent="."]
+position = Vector2(734, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree90" type="Sprite2D" parent="."]
+position = Vector2(778, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree91" type="Sprite2D" parent="."]
+position = Vector2(822, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree92" type="Sprite2D" parent="."]
+position = Vector2(866, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree93" type="Sprite2D" parent="."]
+position = Vector2(910, 430)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree94" type="Sprite2D" parent="."]
+position = Vector2(954, 430)
 texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
 [node name="Player_ancient" type="Sprite2D" parent="."]
-position = Vector2(416, 456)
+position = Vector2(416, 440)
 texture = ExtResource("1")
 centered = false
 texture_filter = 1
 
 [node name="Player_nature" type="Sprite2D" parent="."]
-position = Vector2(448, 456)
+position = Vector2(448, 440)
 texture = ExtResource("2")
 centered = false
 texture_filter = 1
 
 [node name="Player_future" type="Sprite2D" parent="."]
-position = Vector2(480, 456)
+position = Vector2(480, 440)
 texture = ExtResource("3")
 centered = false
 texture_filter = 1
 
 [node name="Player_void" type="Sprite2D" parent="."]
-position = Vector2(512, 456)
+position = Vector2(512, 440)
 texture = ExtResource("4")
 centered = false
 texture_filter = 1
 
-[node name="Item_hourglass" type="Sprite2D" parent="."]
-position = Vector2(408, 480)
-texture = ExtResource("16")
+[node name="Item_time_shard" type="Sprite2D" parent="."]
+position = Vector2(712, 444)
+texture = ExtResource("15")
 centered = false
 texture_filter = 1
 
-[node name="Door_wood" type="Sprite2D" parent="."]
-position = Vector2(464, 508)
-texture = ExtResource("8")
+[node name="Tree95" type="Sprite2D" parent="."]
+position = Vector2(8, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree96" type="Sprite2D" parent="."]
+position = Vector2(52, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree97" type="Sprite2D" parent="."]
+position = Vector2(96, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree98" type="Sprite2D" parent="."]
+position = Vector2(140, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree99" type="Sprite2D" parent="."]
+position = Vector2(184, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree100" type="Sprite2D" parent="."]
+position = Vector2(228, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree101" type="Sprite2D" parent="."]
+position = Vector2(272, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree102" type="Sprite2D" parent="."]
+position = Vector2(316, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree103" type="Sprite2D" parent="."]
+position = Vector2(360, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree104" type="Sprite2D" parent="."]
+position = Vector2(404, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree105" type="Sprite2D" parent="."]
+position = Vector2(448, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree106" type="Sprite2D" parent="."]
+position = Vector2(492, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree107" type="Sprite2D" parent="."]
+position = Vector2(536, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree108" type="Sprite2D" parent="."]
+position = Vector2(580, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree109" type="Sprite2D" parent="."]
+position = Vector2(624, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree110" type="Sprite2D" parent="."]
+position = Vector2(668, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree111" type="Sprite2D" parent="."]
+position = Vector2(712, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree112" type="Sprite2D" parent="."]
+position = Vector2(756, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree113" type="Sprite2D" parent="."]
+position = Vector2(800, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree114" type="Sprite2D" parent="."]
+position = Vector2(844, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree115" type="Sprite2D" parent="."]
+position = Vector2(888, 468)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="Tree116" type="Sprite2D" parent="."]
+position = Vector2(932, 468)
+texture = ExtResource("10")
 centered = false
 texture_filter = 1
