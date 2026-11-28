@@ -4,15 +4,17 @@ Ce document est le guide de contributions. Il définit les règles à respecter 
 
 ## Architecture des fichiers
 
-Le projet est structuré par grandes catégories :
-- Scenes : Regroupe l'ensemble des scènes. Peut être sous découpé au besoin (si plusieurs scènes par niveau par exemple)
-- Settings : Regroupe les fichiers de configurations du URP (Universal Render Pipeline)
-- Sprites : Regroupe l'ensemble des éléments graphiques. Celui-ci sera sous-découpé en grandes catégorie :
-  - UI : Pour les éléments graphiques notamment les menus et zones textuelles
-  - Props : Eléments de décor
-  - Objects : Armes, objets récupérable pas le joueur
-  - Characters : Eléments associés aux personnages
-- Scripts : Regroupe les différents scripts (code C#) utilisés.
+Le projet est un projet **Godot 4** (les fichiers du projet sont à la racine du dépôt) dont toute la logique est écrite en **Rust** via une GDExtension (dossier `rust/`) :
+
+- `scenes/` : regroupe l'ensemble des scènes (.tscn). Peut être sous-découpé au besoin (ex: `scenes/levels/` si plusieurs scènes par niveau)
+- `assets/` : regroupe l'ensemble des ressources importées (éléments graphiques, sons, etc.). Sous-découpé en grandes catégories :
+  - `ui/` : éléments graphiques notamment les menus et zones textuelles
+  - `props/` : éléments de décor
+  - `objects/` : armes, objets récupérables par le joueur
+  - `characters/` : éléments associés aux personnages
+- `rust/` : crate Rust (GDExtension) contenant tout le code du jeu (logique, nœuds personnalisés). Compiler avec `cargo build --manifest-path rust/Cargo.toml`
+- `documentation/` : spécifications et guide de contribution
+- `project.godot`, `icon.svg`, `timefracture.gdextension` : configuration du projet Godot et de l'extension Rust. Ne pas renommer le crate Rust sans mettre à jour les chemins des bibliothèques dans `timefracture.gdextension`.
 
 ## Utilisation de git
 
