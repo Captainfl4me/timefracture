@@ -205,10 +205,13 @@ VIOLET_D = C("#4a1f73")
 
 def _player_base(cloak, cloak_d, skin=SKIN):
     cv = Canvas(32, 32)
-    cv.ellipse(16, 27, 9, 3, C("#000000", 70))            # shadow
-    cv.ellipse(16, 20, 8, 7, cloak)                        # cloak body
-    cv.ellipse(16, 15, 7, 4, cloak_d)                      # shoulders
-    cv.line(9, 19, 23, 19, cloak_d)                        # belt line
+    cv.ellipse(16, 28, 9, 3, C("#000000", 70))            # shadow
+    cv.rect(12, 26, 14, 29, WOOD_D)                        # boot L
+    cv.rect(18, 26, 20, 29, WOOD_D)                        # boot R
+    cv.poly([(10, 25), (22, 25), (21, 17), (11, 17)], cloak)  # cloak body
+    cv.poly([(10, 25), (22, 25), (21, 23), (11, 23)], cloak_d)  # hem shade
+    cv.ellipse(16, 16, 7, 4, cloak_d)                      # shoulders
+    cv.line(11, 20, 21, 20, cloak_d)                       # belt line
     cv.ellipse(16, 11, 6, 5, skin)                         # head
     cv.outline(INK, 1)
     return cv
@@ -300,14 +303,21 @@ def ground_cobble():
 
 def wall_stone():
     cv = Canvas(32, 32, STONE)
-    for ry in range(4):
-        cv.line(0, ry * 8 + 7, 31, ry * 8 + 7, C("#3d4450"))
+    cv.rect(0, 0, 31, 11, C("#525a68"))                   # front face (height)
+    for ry in range(2):
+        cv.line(0, ry * 6 + 5, 31, ry * 6 + 5, C("#3d4450"))
         off = 8 if ry % 2 else 0
         for x in range(off, 32, 16):
-            cv.line(x, ry * 8, x, ry * 8 + 6, C("#3d4450"))
-    cv.rect(0, 0, 31, 1, STONE_L)                          # top highlight
-    cv.line(0, 0, 0, 31, C("#3d4450"))
-    cv.line(31, 0, 31, 31, C("#3d4450"))
+            cv.line(x, ry * 6, x, ry * 6 + 5, C("#3d4450"))
+    cv.rect(0, 0, 31, 1, C("#3d4450"))                     # face shade under cap
+    cv.rect(0, 12, 31, 31, STONE)                          # top cap (seen from above)
+    for ry in range(3):
+        cv.line(0, 12 + ry * 7 + 6, 31, 12 + ry * 7 + 6, C("#3d4450"))
+        off = 8 if ry % 2 else 0
+        for x in range(off, 32, 16):
+            cv.line(x, 12 + ry * 7, x, 12 + ry * 7 + 5, C("#3d4450"))
+    cv.line(0, 11, 31, 11, C("#2c323c"))                  # cap overhang shadow
+    cv.rect(0, 12, 31, 13, STONE_L)                         # cap top highlight
     return cv
 
 
@@ -339,38 +349,51 @@ def chest():
 
 def tree():
     cv = Canvas(32, 32)
-    cv.ellipse(17, 24, 9, 4, C("#000000", 60))             # shadow
-    cv.ellipse(16, 15, 11, 10, C("#2f6b2a"))               # canopy base
-    cv.ellipse(12, 11, 5, 4, GRASS)                        # highlights
-    cv.ellipse(19, 13, 4, 3, GRASS)
-    cv.set(10, 9, GRASS_L)
-    cv.set(15, 7, GRASS_L)
-    cv.set(21, 10, GRASS_L)
-    cv.set(16, 17, WOOD_D)                                 # trunk hint
+    cv.ellipse(16, 28, 10, 3, C("#000000", 60))            # shadow
+    cv.rect(14, 20, 17, 27, WOOD)                           # trunk
+    cv.line(15, 20, 15, 27, WOOD_D)
+    cv.rect(11, 25, 20, 27, C("#5e3c1c"))                 # root flare
+    cv.ellipse(16, 13, 11, 9, C("#2f6b2a"))               # canopy
+    cv.ellipse(12, 10, 5, 4, GRASS)                        # highlights
+    cv.ellipse(19, 12, 4, 3, GRASS)
+    cv.set(10, 8, GRASS_L)
+    cv.set(15, 6, GRASS_L)
+    cv.set(21, 9, GRASS_L)
     cv.outline(INK, 1)
     return cv
 
 
 def house():
     cv = Canvas(32, 32)
-    cv.rect(4, 4, 27, 27, C("#b5533c"))                    # roof
-    cv.rect(4, 4, 27, 15, C("#c96a4f"))                    # lit slope
-    cv.rect(4, 16, 27, 27, C("#a3452f"))                   # shaded slope
-    cv.line(4, 15, 27, 15, C("#6e2f1e"))                   # ridge
-    cv.line(4, 16, 27, 16, C("#6e2f1e"))
-    cv.rect(21, 6, 25, 10, COBBLE)                         # chimney
+    cv.ellipse(16, 30, 12, 3, C("#000000", 50))           # shadow
+    cv.rect(4, 18, 27, 29, C("#d8c49a"))                   # front wall
+    cv.rect(4, 18, 27, 19, C("#b7a37c"))                   # wall top shade
+    cv.rect(8, 22, 13, 29, WOOD_D)                         # door
+    cv.set(12, 25, GOLD)                                   # handle
+    cv.rect(19, 21, 24, 25, C("#3a2a18"))                 # window
+    cv.rect(20, 22, 23, 24, C("#ffe9a8"))                 # lit glass
+    cv.poly([(2, 18), (29, 18), (24, 12), (24, 3), (8, 3), (8, 12)], C("#b5533c"))  # roof
+    cv.line(8, 3, 8, 18, C("#8a3c2c"))                     # roof edges
+    cv.line(24, 3, 24, 18, C("#8a3c2c"))
+    cv.line(2, 18, 29, 18, C("#6e2f1e"))                   # eave
+    cv.rect(11, 0, 15, 3, STONE)                           # chimney
+    cv.rect(11, 0, 15, 1, STONE_L)
     cv.outline(INK, 1)
     return cv
 
 
 def pillar():
     cv = Canvas(32, 32)
-    cv.ellipse(17, 19, 12, 11, C("#000000", 50))           # shadow
-    cv.ellipse(16, 16, 11, 11, STONE)
-    cv.ring(16, 16, 11, 11, C("#3d4450"))
-    cv.ellipse(16, 16, 8, 8, COBBLE)
-    cv.ellipse(14, 14, 4, 3, STONE_L)                      # highlight
-    cv.ellipse(16, 16, 3, 3, C("#4a5260"))                 # core
+    cv.ellipse(16, 29, 9, 3, C("#000000", 50))             # shadow
+    cv.poly([(9, 10), (23, 10), (23, 28), (9, 28)], STONE)  # shaft
+    cv.line(11, 10, 11, 28, C("#525a68"))                  # flutes
+    cv.line(16, 10, 16, 28, C("#525a68"))
+    cv.line(21, 10, 21, 28, C("#525a68"))
+    cv.rect(6, 26, 26, 29, C("#525a68"))                   # base
+    cv.rect(7, 27, 25, 28, STONE_L)
+    cv.ellipse(16, 9, 10, 3, STONE_L)                      # capital (top ellipse)
+    cv.ellipse(16, 8, 10, 3, C("#3d4450"))
+    cv.ellipse(16, 8, 6, 2, STONE_L)
     cv.outline(INK, 1)
     return cv
 
@@ -391,32 +414,39 @@ def shard_rift():
 
 def clock_tower():
     cv = Canvas(96, 96)
-    cv.ellipse(50, 52, 45, 44, C("#000000", 70))           # shadow
-    cv.ellipse(48, 48, 45, 45, STONE)                      # stone body
-    cv.ring(48, 48, 45, 45, C("#3d4450"), 0.92, 1.15)
-    for i in range(12):                                    # block joints
-        a = i * math.pi / 6
-        cv.line(int(48 + 40 * math.cos(a)), int(48 + 40 * math.sin(a)),
-                int(48 + 44 * math.cos(a)), int(48 + 44 * math.sin(a)), C("#3d4450"))
-    cv.ellipse(48, 48, 38, 38, CREAM)                      # clock face
-    cv.ring(48, 48, 38, 38, GOLD_D, 0.90, 1.12)
-    cv.ring(48, 48, 33, 33, GOLD, 0.95, 1.10)
+    cv.ellipse(48, 90, 34, 5, C("#000000", 70))            # ground shadow
+    cv.poly([(28, 76), (68, 76), (62, 84), (34, 84)], C("#525a68"))  # base plinth
+    cv.rect(32, 12, 64, 80, STONE)                         # tower body (front)
+    for ry in range(9):                                    # block joints
+        cv.line(32, 20 + ry * 7, 63, 20 + ry * 7, C("#3d4450"))
+        off = 8 if ry % 2 else 0
+        for x in range(32 + off, 64, 16):
+            cv.line(x, 20 + ry * 7 - 6, x, 20 + ry * 7 - 1, C("#3d4450"))
+    cv.line(33, 12, 33, 80, STONE_L)                        # lit edge
+    cv.line(62, 12, 62, 80, C("#4a5260"))                  # shaded edge
+    cv.rect(24, 6, 72, 14, STONE_L)                        # battlement cap
+    for bx in (26, 40, 54, 62):
+        cv.rect(bx, 2, bx + 5, 8, STONE)                   # merlons
+        cv.rect(bx, 2, bx + 5, 3, STONE_L)
+    cv.line(24, 14, 72, 14, C("#2c323c"))                  # cap shadow line
+    cv.ellipse(48, 42, 16, 16, CREAM)                      # clock face
+    cv.ring(48, 42, 16, 16, GOLD_D, 0.90, 1.12)
+    cv.ring(48, 42, 13, 13, GOLD, 0.95, 1.10)
     for i in range(12):                                    # hour ticks
         a = i * math.pi / 6
-        cv.line(int(48 + 28 * math.cos(a)), int(48 + 28 * math.sin(a)),
-                int(48 + 32 * math.cos(a)), int(48 + 32 * math.sin(a)), C("#5e3c1c"))
-    cv.line(48, 48, 48, 20, GOLD_D)                        # minute hand
-    cv.line(48, 48, 48, 22, GOLD)
-    cv.line(48, 48, 64, 58, GOLD_D)                        # hour hand
-    cv.line(48, 48, 62, 57, GOLD)
-    for dx, dy in ((0, 0), (1, 0), (0, 1)):               # cracks (2px thick)
-        cv.line(20 + dx, 28 + dy, 36 + dx, 42 + dy, C("#3a2a18"))
-        cv.line(36 + dx, 42 + dy, 43 + dx, 38 + dy, C("#3a2a18"))
-        cv.line(76 + dx, 70 + dy, 60 + dx, 56 + dy, C("#3a2a18"))
-        cv.line(72 + dx, 24 + dy, 58 + dx, 38 + dy, C("#3a2a18"))
-    cv.poly([(48, 38), (55, 46), (52, 57), (48, 61), (43, 55), (41, 45)], CYAN)  # rift core
-    cv.poly([(48, 43), (51, 47), (49, 55), (46, 53), (45, 47)], C("#eaffff"))
-    cv.ellipse(48, 48, 4, 4, GOLD)
+        cv.line(int(48 + 10 * math.cos(a)), int(42 + 10 * math.sin(a)),
+                int(48 + 12 * math.cos(a)), int(42 + 12 * math.sin(a)), C("#5e3c1c"))
+    cv.line(48, 42, 48, 31, GOLD_D)                         # minute hand
+    cv.line(48, 42, 57, 47, GOLD_D)                        # hour hand
+    cv.set(48, 42, C("#5e3c1c"))                           # pivot
+    for dx, dy in ((0, 0), (1, 0)):                        # cracks (2px thick)
+        cv.line(34 + dx, 60 + dy, 44 + dx, 66 + dy, C("#3a2a18"))
+        cv.line(44 + dx, 66 + dy, 52 + dx, 62 + dy, C("#3a2a18"))
+        cv.line(62 + dx, 58 + dy, 54 + dx, 52 + dy, C("#3a2a18"))
+        cv.line(38 + dx, 16 + dy, 46 + dx, 24 + dy, C("#3a2a18"))
+    cv.poly([(48, 58), (55, 66), (52, 77), (48, 81), (43, 77), (41, 66)], CYAN)  # rift core
+    cv.poly([(48, 63), (51, 68), (49, 75), (46, 73), (45, 67)], C("#eaffff"))
+    cv.set(48, 70, C("#ffffff"))
     cv.outline(INK, 1)
     return cv
 
@@ -476,7 +506,7 @@ ASSETS = {
 
 # (asset key, top-left x, top-left y) — painter order (sorted by y)
 SPRITES = [
-    ("clock_tower", 432, 222),
+    ("clock_tower", 432, 174),   # base plinth lands at the plaza center (~480, 260)
     ("shard_rift", 192, 128),
     ("shard_rift", 736, 128),
     ("shard_rift", 192, 384),

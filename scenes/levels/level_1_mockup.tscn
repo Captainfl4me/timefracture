@@ -104,6 +104,12 @@ texture = ExtResource("13")
 centered = false
 texture_filter = 1
 
+[node name="Clock_tower" type="Sprite2D" parent="."]
+position = Vector2(432, 174)
+texture = ExtResource("14")
+centered = false
+texture_filter = 1
+
 [node name="Pillar" type="Sprite2D" parent="."]
 position = Vector2(336, 176)
 texture = ExtResource("12")
@@ -113,12 +119,6 @@ texture_filter = 1
 [node name="Pillar2" type="Sprite2D" parent="."]
 position = Vector2(592, 176)
 texture = ExtResource("12")
-centered = false
-texture_filter = 1
-
-[node name="Clock_tower" type="Sprite2D" parent="."]
-position = Vector2(432, 222)
-texture = ExtResource("14")
 centered = false
 texture_filter = 1
 
