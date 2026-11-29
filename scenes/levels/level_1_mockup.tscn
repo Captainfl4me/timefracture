@@ -360,6 +360,18 @@ texture = ExtResource("13")
 centered = false
 texture_filter = 1
 
+[node name="House" type="Sprite2D" parent="."]
+position = Vector2(112, 140)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House2" type="Sprite2D" parent="."]
+position = Vector2(716, 140)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
 [node name="Tree49" type="Sprite2D" parent="."]
 position = Vector2(6, 144)
 texture = ExtResource("10")
@@ -387,30 +399,6 @@ texture_filter = 1
 [node name="Clock_tower" type="Sprite2D" parent="."]
 position = Vector2(432, 174)
 texture = ExtResource("14")
-centered = false
-texture_filter = 1
-
-[node name="House" type="Sprite2D" parent="."]
-position = Vector2(96, 184)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House2" type="Sprite2D" parent="."]
-position = Vector2(240, 184)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House3" type="Sprite2D" parent="."]
-position = Vector2(624, 184)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House4" type="Sprite2D" parent="."]
-position = Vector2(768, 184)
-texture = ExtResource("11")
 centered = false
 texture_filter = 1
 
@@ -486,6 +474,18 @@ texture = ExtResource("10")
 centered = false
 texture_filter = 1
 
+[node name="House3" type="Sprite2D" parent="."]
+position = Vector2(112, 292)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="House4" type="Sprite2D" parent="."]
+position = Vector2(716, 292)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
 [node name="Tree63" type="Sprite2D" parent="."]
 position = Vector2(40, 312)
 texture = ExtResource("10")
@@ -495,30 +495,6 @@ texture_filter = 1
 [node name="Tree64" type="Sprite2D" parent="."]
 position = Vector2(920, 312)
 texture = ExtResource("10")
-centered = false
-texture_filter = 1
-
-[node name="House5" type="Sprite2D" parent="."]
-position = Vector2(96, 312)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House6" type="Sprite2D" parent="."]
-position = Vector2(240, 312)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House7" type="Sprite2D" parent="."]
-position = Vector2(624, 312)
-texture = ExtResource("11")
-centered = false
-texture_filter = 1
-
-[node name="House8" type="Sprite2D" parent="."]
-position = Vector2(768, 312)
-texture = ExtResource("11")
 centered = false
 texture_filter = 1
 

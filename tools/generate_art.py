@@ -364,37 +364,49 @@ def tree():
 
 
 def house():
-    cv = Canvas(48, 48)
-    cv.ellipse(24, 45, 19, 4, C("#000000", 50))            # shadow
-    cv.rect(5, 26, 42, 44, C("#dcc79e"))                   # plaster front wall
-    cv.rect(5, 26, 42, 27, C("#b7a37c"))                   # wall top shade
-    cv.rect(5, 39, 42, 44, STONE)                          # stone base course
-    cv.line(5, 39, 42, 39, C("#3d4450"))
-    for bx, by, dx, dy in ((5, 26, 0, 13), (42, 26, 0, 13), (16, 26, 0, 13), (31, 26, 0, 13),
-                           (5, 26, 11, 13), (42, 26, -11, 13)):
-        cv.line(bx, by, bx + dx, by + dy, C("#5e3c1c"))   # timber frame beams
-    cv.rect(19, 30, 27, 44, C("#140d06"))                 # door arch shadow
-    cv.rect(20, 31, 26, 44, WOOD_D)                         # door
-    cv.line(23, 31, 23, 44, C("#140d06"))
-    cv.set(25, 38, GOLD)                                   # handle
-    cv.rect(9, 31, 14, 36, C("#3a2a18"))                   # left window
-    cv.rect(10, 32, 13, 35, C("#ffe9a8"))
-    cv.rect(33, 31, 38, 36, C("#3a2a18"))                 # right window
-    cv.rect(34, 32, 37, 35, C("#ffe9a8"))
-    cv.poly([(0, 28), (47, 28), (41, 21), (41, 3), (6, 3), (6, 21)], C("#8a4a30"))  # roof
-    cv.line(6, 3, 6, 28, C("#5e2f1d"))                     # roof edges
-    cv.line(41, 3, 41, 28, C("#5e2f1d"))
-    cv.line(0, 28, 47, 28, C("#5e2f1d"))                   # eave
-    for ry in range(3):                                    # shingle rows
-        cv.line(6, 9 + ry * 7, 41, 9 + ry * 7, C("#6e3a24"))
-        for x in range(8 + ry * 2, 41, 6):
-            cv.set(x, 9 + ry * 7, C("#6e3a24"))
-    cv.rect(13, 0, 18, 6, STONE)                           # chimney
-    cv.rect(13, 0, 18, 1, STONE_L)
-    cv.rect(31, 5, 36, 11, STONE)                          # second chimney
+    cv = Canvas(96, 96)
+    cv.ellipse(48, 90, 40, 6, C("#000000", 50))            # shadow
+    cv.rect(8, 44, 87, 88, C("#dcc79e"))                   # plaster front wall
+    cv.rect(8, 44, 87, 45, C("#b7a37c"))                   # wall top shade
+    cv.rect(8, 78, 87, 88, STONE)                          # stone base course
+    cv.line(8, 78, 87, 78, C("#3d4450"))
+    for sx in range(8, 88, 16):                            # base block joints
+        cv.line(sx, 78, sx, 88, C("#3d4450"))
+    cv.line(8, 44, 8, 88, C("#5e3c1c"))                    # corner posts
+    cv.line(87, 44, 87, 88, C("#5e3c1c"))
+    cv.line(8, 64, 87, 64, C("#5e3c1c"))                   # floor divider beam
+    cv.poly([(8, 64), (20, 44), (22, 44), (12, 64)], C("#5e3c1c"))  # diagonal braces
+    cv.poly([(87, 64), (75, 44), (73, 44), (83, 64)], C("#5e3c1c"))
+    cv.poly([(8, 88), (16, 64), (18, 64), (11, 88)], C("#5e3c1c"))
+    cv.poly([(87, 88), (79, 64), (77, 64), (84, 88)], C("#5e3c1c"))
+    cv.rect(16, 50, 26, 60, C("#3a2a18"))                  # upper windows
+    cv.rect(17, 51, 25, 59, C("#ffe9a8"))
+    cv.rect(68, 50, 78, 60, C("#3a2a18"))
+    cv.rect(69, 51, 77, 59, C("#ffe9a8"))
+    cv.rect(38, 66, 58, 88, C("#140d06"))                  # door arch shadow
+    cv.rect(40, 68, 56, 88, WOOD_D)                        # door
+    for dx in (45, 51):
+        cv.line(dx, 68, dx, 88, C("#140d06"))              # planks
+    cv.set(53, 79, GOLD)                                   # handle
+    cv.rect(16, 68, 26, 78, C("#3a2a18"))                  # ground windows
+    cv.rect(17, 69, 25, 77, C("#ffe9a8"))
+    cv.rect(68, 68, 78, 78, C("#3a2a18"))
+    cv.rect(69, 69, 77, 77, C("#ffe9a8"))
+    cv.poly([(0, 46), (95, 46), (83, 36), (83, 2), (12, 2), (12, 36)], C("#8a4a30"))  # roof
+    cv.line(12, 2, 12, 46, C("#5e2f1d"))                   # roof edges
+    cv.line(83, 2, 83, 46, C("#5e2f1d"))
+    cv.line(0, 46, 95, 46, C("#5e2f1d"))                   # eave
+    for ry in range(5):                                    # shingle rows
+        y = 8 + ry * 8
+        cv.line(12, y, 83, y, C("#6e3a24"))
+        for x in range(14 + ry * 3, 83, 8):
+            cv.set(x, y, C("#6e3a24"))
+    cv.rect(20, 0, 26, 8, STONE)                           # chimney
+    cv.rect(20, 0, 26, 1, STONE_L)
+    cv.rect(64, 0, 70, 8, STONE)                           # second chimney
+    cv.rect(64, 0, 70, 1, STONE_L)
     cv.outline(INK, 1)
     return cv
-
 
 def pillar():
     cv = Canvas(32, 32)
@@ -535,10 +547,9 @@ def _build_sprites():
         s.append(("tree", 920, y + 24))
     # the fractured clock tower at the heart of the village
     s.append(("clock_tower", 432, 174))
-    # houses flanking the two streets
-    for hx in (96, 240, 624, 768):
-        s.append(("house", hx, 184))
-        s.append(("house", hx, 312))
+    # large medieval houses flanking the streets (96x96, ~3x player height)
+    for hx, hy in ((112, 140), (716, 140), (112, 292), (716, 292)):
+        s.append(("house", hx, hy))
     # pillars marking the plaza
     for px, py in ((352, 200), (608, 200), (352, 344), (608, 344)):
         s.append(("pillar", px, py))
