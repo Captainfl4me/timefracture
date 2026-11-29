@@ -29,13 +29,15 @@ The extension is built with `reloadable = true`: while the editor is open, re-ru
 
 ```
 ├── project.godot, icon.svg, timefracture.gdextension   # Godot project + Rust extension config
-├── scenes/       # all scenes (.tscn)
+├── scenes/       # all scenes (.tscn) — levels/  characters/
 ├── assets/       # imported resources: ui/  props/  objects/  characters/
+├── tools/        # procedural asset generators (generate_art.py: first level + player sprites)
 ├── rust/         # Rust GDExtension crate — all game code lives here
-└── documentation/  # specs.md, contributing.md
+└── documentation/  # specs.md, contributing.md, art_direction.md
 ```
 
 ## Docs
 
 - [Contributing guide](documentation/contributing.md)
 - [Specification document](documentation/specs.md)
+- [Art direction (first level + player visuals)](documentation/art_direction.md)
