@@ -31,7 +31,7 @@ jobs:
         run: |
           curl -fL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
           curl -fL -o SHA512-SUMS.txt https://github.com/godotengine/godot/releases/download/4.7.2-stable/SHA512-SUMS.txt
-          grep "Godot_v4.7.2-stable_linux.x86_64.zip" SHA512-SUMS.txt | sha512sum -c -
+          grep "Godot_v4.7.2-stable_linux.x86_64.zip" SHA512-SUMS.txt | sed "s/Godot_v4.7.2-stable_linux.x86_64.zip/godot.zip/" | sha512sum -c -
 
       - name: Install Godot
         run: |
